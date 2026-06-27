@@ -1,41 +1,58 @@
 {
-  description = "Generates color palettes from images for use with your UI";
+  description = "A Rust project";
 
   inputs = {
-    naersk.url = "github:nmattia/naersk/master";
-    nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
-    utils.url = "github:numtide/flake-utils";
+    nixpkgs.url = "github:cachix/devenv-nixpkgs/rolling";
+    musicaloft-shell.url = "github:musicaloft/musicaloft-shell";
+
+    crate2nix = {
+      url = "github:nix-community/crate2nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    devenv = {
+      url = "github:cachix/devenv";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    flake-parts = {
+      url = "github:hercules-ci/flake-parts";
+      inputs.nixpkgs-lib.follows = "nixpkgs";
+    };
+
+    rust-overlay = {
+      url = "github:oxalica/rust-overlay";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    treefmt-nix = {
+      url = "github:numtide/treefmt-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
-  outputs = { self, nixpkgs, utils, naersk }:
-    utils.lib.eachDefaultSystem
-      (system:
-        let
-          pkgs = import nixpkgs { inherit system; };
-          naersk-lib = naersk.lib."${system}";
-          nativeBuildInputs = builtins.attrValues { inherit (pkgs) cargo cargo-watch rustc rustfmt clippy pkg-config; };
-          buildInputs = [ ];
-        in
+  outputs =
+    inputs:
+    inputs.flake-parts.lib.mkFlake { inherit inputs; } {
+      systems = [
+        "x86_64-linux"
+        "aarch64-linux"
+        "x86_64-darwin"
+        "aarch64-darwin"
+      ];
+
+      imports = [ inputs.devenv.flakeModule ];
+
+      perSystem =
+        { config, ... }:
         {
-          defaultPackage = naersk-lib.buildPackage {
-            pname = "arpeggio";
-            root = builtins.path {
-              path = ./.;
-              name = "arpeggio-src";
-            };
-            inherit nativeBuildInputs buildInputs;
-          };
+          devenv.shells.default.imports = [
+            "${inputs.musicaloft-shell}/devenv.nix"
+            ./devenv.nix
+          ];
 
-          defaultApp = utils.lib.mkApp {
-            drv = self.defaultPackage."${system}";
-          };
-
-          devShell = pkgs.mkShell {
-            nativeBuildInputs = nativeBuildInputs ++ buildInputs;
-          };
-        }) // {
-      overlay = final: prev: {
-        arpeggio = self.defaultPackage.${prev.system};
-      };
+          # package build
+          packages = config.devenv.shells.default.outputs;
+        };
     };
 }
