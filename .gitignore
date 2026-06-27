@@ -24,3 +24,7 @@ result
 # cargo-mutants
 mutants.out.old/
 mutants.out/
+
+# ignore test images
+*.png
+*.jpg
