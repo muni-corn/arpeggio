@@ -55,6 +55,8 @@ pub enum Base16Slot {
 
 impl Base16Slot {
     /// Returns all 16 slots in canonical order.
+    // used in tests for iterating all slots
+    #[allow(dead_code)]
     pub fn all() -> [Self; 16] {
         [
             Self::Base00,
@@ -99,6 +101,8 @@ impl Base16Slot {
     }
 
     /// Returns true if this slot is an accent color (base08..base0F).
+    // used in tests for palette validation
+    #[allow(dead_code)]
     pub fn is_accent(&self) -> bool {
         matches!(
             self,
@@ -114,6 +118,8 @@ impl Base16Slot {
     }
 
     /// Returns true if this slot is a neutral (base00..base07).
+    // used in tests for palette validation
+    #[allow(dead_code)]
     pub fn is_neutral(&self) -> bool {
         !self.is_accent()
     }
@@ -142,11 +148,15 @@ impl Palette {
     }
 
     /// Returns the color for the given slot, if set.
+    // used in tests for palette validation
+    #[allow(dead_code)]
     pub fn get(&self, slot: Base16Slot) -> Option<Oklch> {
         self.colors.get(&slot).copied()
     }
 
     /// Returns true if all 16 slots are populated.
+    // used in tests for palette validation
+    #[allow(dead_code)]
     pub fn is_complete(&self) -> bool {
         Base16Slot::all()
             .iter()
@@ -154,6 +164,8 @@ impl Palette {
     }
 
     /// Returns an iterator over all set (slot, color) pairs.
+    // used in tests for palette validation
+    #[allow(dead_code)]
     pub fn iter(&self) -> impl Iterator<Item = (Base16Slot, Oklch)> + '_ {
         self.colors.iter().map(|(&slot, &color)| (slot, color))
     }

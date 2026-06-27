@@ -23,6 +23,8 @@ use palette::{IntoColor, Oklch, Srgb};
 /// Minimum absolute Lc required for accent colors against the background.
 ///
 /// 45 covers large bold UI text and syntax highlighting elements well.
+// used in tests for palette validation
+#[allow(dead_code)]
 pub const MIN_ACCENT_LC: f32 = 45.0;
 
 /// Minimum absolute Lc required for the base03 comment color (foreground on
@@ -31,6 +33,8 @@ pub const MIN_ACCENT_LC: f32 = 45.0;
 pub const MIN_COMMENT_LC: f32 = 30.0;
 
 /// Minimum absolute Lc required for foreground (base05) against background.
+// used in tests for palette validation
+#[allow(dead_code)]
 pub const MIN_FG_LC: f32 = 75.0;
 
 // APCA-W3 constants (0.0.98G-4g spec)
@@ -138,12 +142,16 @@ pub fn apca_lc_oklch(text: Oklch, bg: Oklch) -> f32 {
 
 /// Returns true if `text` has sufficient contrast against `bg` for accent
 /// use (syntax highlighting, UI elements).
+// used in tests for palette validation
+#[allow(dead_code)]
 pub fn has_accent_contrast(text: Oklch, bg: Oklch) -> bool {
     apca_lc_oklch(text, bg).abs() >= MIN_ACCENT_LC
 }
 
 /// Returns true if `text` has sufficient contrast against `bg` for body
 /// foreground use (base05).
+// used in tests for palette validation
+#[allow(dead_code)]
 pub fn has_fg_contrast(text: Oklch, bg: Oklch) -> bool {
     apca_lc_oklch(text, bg).abs() >= MIN_FG_LC
 }

@@ -52,6 +52,8 @@ pub struct AccentAssignment {
     pub cluster: Option<Cluster>,
 
     /// The hue anchor for this slot.
+    // stored for diagnostics and future use
+    #[allow(dead_code)]
     pub anchor: HueAnchor,
 }
 

@@ -71,6 +71,8 @@ pub fn map_to_srgb_gamut(color: Oklch) -> Oklch {
 }
 
 /// Maps an entire slice of Oklch colors into the sRGB gamut in-place.
+// used in tests and future batch processing
+#[allow(dead_code)]
 pub fn map_slice_to_srgb_gamut(colors: &mut [Oklch]) {
     for color in colors.iter_mut() {
         *color = map_to_srgb_gamut(*color);
