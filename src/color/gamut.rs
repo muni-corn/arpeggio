@@ -6,7 +6,7 @@
 //! until the color is in-gamut. This preserves the perceptual identity of
 //! the color — a vivid green stays green, just less vivid.
 
-use palette::{IntoColor, Oklch, Srgb};
+use palette::{IntoColor, LinSrgb, Oklch};
 
 /// Tolerance for the binary-search gamut boundary (in Oklch chroma units).
 const GAMUT_EPSILON: f32 = 0.0001;
@@ -16,16 +16,18 @@ const MAX_ITER: u32 = 32;
 
 /// Returns true if the given Oklch color is within the sRGB gamut.
 ///
-/// A color is considered in-gamut when all sRGB channels are in [0, 1]
-/// within the given tolerance.
+/// Gamut checking must be done in the linear-light domain (`LinSrgb`) before
+/// the sRGB transfer function is applied. After gamma encoding, channel values
+/// are clamped implicitly by the power function, masking out-of-gamut colors.
+/// Checking `LinSrgb` channels gives the correct, unclamped result.
 pub fn is_in_srgb_gamut(color: Oklch) -> bool {
-    let srgb: Srgb = color.into_color();
-    srgb.red >= -GAMUT_EPSILON
-        && srgb.red <= 1.0 + GAMUT_EPSILON
-        && srgb.green >= -GAMUT_EPSILON
-        && srgb.green <= 1.0 + GAMUT_EPSILON
-        && srgb.blue >= -GAMUT_EPSILON
-        && srgb.blue <= 1.0 + GAMUT_EPSILON
+    let lin: LinSrgb = color.into_color();
+    lin.red >= -GAMUT_EPSILON
+        && lin.red <= 1.0 + GAMUT_EPSILON
+        && lin.green >= -GAMUT_EPSILON
+        && lin.green <= 1.0 + GAMUT_EPSILON
+        && lin.blue >= -GAMUT_EPSILON
+        && lin.blue <= 1.0 + GAMUT_EPSILON
 }
 
 /// Maps an Oklch color into the sRGB gamut by reducing chroma at fixed L and H.
