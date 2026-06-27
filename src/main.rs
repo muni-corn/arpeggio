@@ -3,7 +3,7 @@ use std::{collections::HashMap, io::Write};
 use clap::Parser;
 use image::{DynamicImage, GenericImageView, Pixel as ImagePixel};
 use log::{debug, info, trace, warn};
-use palette::{encoding::Srgb, white_point::D65, ColorDifference, FromColor, Hsv, Lab};
+use palette::{ColorDifference, FromColor, Hsv, Lab, encoding::Srgb, white_point::D65};
 use rayon::prelude::*;
 use serde::Serialize;
 
@@ -110,14 +110,14 @@ impl ColorName {
 
     fn default_hue(&self) -> Option<f64> {
         match self {
-            Self::Red | Self::DarkRed => Some(0.),
-            Self::Orange | Self::DarkOrange => Some(30.),
-            Self::Yellow | Self::DarkYellow => Some(60.),
-            Self::Green | Self::DarkGreen => Some(120.),
-            Self::Cyan | Self::DarkCyan => Some(180.),
-            Self::Blue | Self::DarkBlue => Some(240.),
-            Self::Purple | Self::DarkPurple => Some(275.),
-            Self::Pink | Self::DarkPink => Some(300.),
+            Self::Red | Self::DarkRed => Some(0.0),
+            Self::Orange | Self::DarkOrange => Some(30.0),
+            Self::Yellow | Self::DarkYellow => Some(60.0),
+            Self::Green | Self::DarkGreen => Some(120.0),
+            Self::Cyan | Self::DarkCyan => Some(180.0),
+            Self::Blue | Self::DarkBlue => Some(240.0),
+            Self::Purple | Self::DarkPurple => Some(275.0),
+            Self::Pink | Self::DarkPink => Some(300.0),
             _ => None, // shades have no hue
         }
     }
@@ -153,7 +153,7 @@ impl ColorName {
 
     fn as_default_lab(&self) -> Lab<D65, f64> {
         let shade_v = |n| Hsv::<Srgb, f64>::max_value() * n as f64 / 8.0;
-        let bright_v = Hsv::<Srgb, f64>::max_value() * 1.;
+        let bright_v = Hsv::<Srgb, f64>::max_value() * 1.0;
         let dark_v = Hsv::<Srgb, f64>::max_value() * 0.50;
 
         let s = Hsv::<Srgb, f64>::max_saturation();
@@ -228,8 +228,9 @@ impl Palette {
         Self { colors }
     }
 
-    /// Checks each available `ColorName`. If one is missing from this `Palette`'s `colors`, gets
-    /// an existing color that is closest to the default (missing) color and copy it over.
+    /// Checks each available `ColorName`. If one is missing from this
+    /// `Palette`'s `colors`, gets an existing color that is closest to the
+    /// default (missing) color and copy it over.
     fn copy_missing_colors(&mut self) {
         ColorName::all().iter().for_each(|color_name| {
             if !self.colors.contains_key(color_name) {
@@ -282,8 +283,9 @@ impl Palette {
             .map(|(color_name, color)| (*color_name, *color))
     }
 
-    /// Returns the name of the color that `color` is closest to in the palette, except the set of
-    /// possible colors is restricted to those colors that match the `color_type`.
+    /// Returns the name of the color that `color` is closest to in the palette,
+    /// except the set of possible colors is restricted to those colors that
+    /// match the `color_type`.
     fn get_closest_palette_color_with_type(
         &self,
         color_type: ColorType,
@@ -335,7 +337,7 @@ fn main() {
     let imgs: Vec<DynamicImage> = opts
         .inputs
         .iter()
-        .map(|path| ImageReader::open(&path).unwrap().decode().unwrap())
+        .map(|path| ImageReader::open(path).unwrap().decode().unwrap())
         .collect();
 
     info!("generating palette");
@@ -348,9 +350,9 @@ fn main() {
     write!(out_file, "{toml_str}").expect("couldn't write output to file");
 }
 
-/// Returns a `Palette` with colors from the image that most closely match the colors of the
-/// default `Palette`.
-fn get_initial_centroids(src_img: DynamicImage) -> Palette {
+/// Returns a `Palette` with colors from the image that most closely match the
+/// colors of the default `Palette`.
+fn _get_initial_centroids(src_img: DynamicImage) -> Palette {
     let original_palette = Palette::default();
 
     src_img
@@ -396,7 +398,8 @@ fn get_initial_centroids(src_img: DynamicImage) -> Palette {
 type Bucket = Vec<Lab<D65, f64>>;
 type Buckets = HashMap<ColorName, Bucket>;
 
-/// Returns a palette made from the colors of the source image according to the centroids provided.
+/// Returns a palette made from the colors of the source image according to the
+/// centroids provided.
 fn make_palette(src_imgs: &[DynamicImage], centroids: Palette) -> Palette {
     let buckets = src_imgs
         .par_iter()
@@ -442,7 +445,7 @@ fn make_palette(src_imgs: &[DynamicImage], centroids: Palette) -> Palette {
         })
         // reduce the series of `Buckets` into one `Buckets` object
         .reduce(Buckets::new, |a, b| {
-            a.into_iter().chain(b.into_iter()).fold(
+            a.into_iter().chain(b).fold(
                 Buckets::new(),
                 |mut acc, (color_name, mut bucket)| {
                     // if the color name entry already exists in `acc`, append this bucket.
