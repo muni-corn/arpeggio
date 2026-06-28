@@ -33,8 +33,11 @@ pub fn render_base16_yaml(palette: &Palette, name: &str, author: &str) -> String
     out.push_str("palette:\n");
     out.push('\n');
 
-    for slot in &slots {
-        let color = hex.get(slot).map(String::as_str).unwrap_or("000000");
+    for slot in slots {
+        let Some(color) = hex.get(slot) else {
+            continue;
+        };
+
         out.push_str(&format!("  {slot}: \"{color}\"\n"));
     }
 
