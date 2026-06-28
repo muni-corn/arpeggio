@@ -1,5 +1,5 @@
 {
-  description = "A Rust project";
+  description = "arpeggio, the sensible base16 palette generator";
 
   inputs = {
     nixpkgs.url = "github:cachix/devenv-nixpkgs/rolling";

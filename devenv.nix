@@ -5,7 +5,7 @@
   ...
 }:
 let
-  pname = "a-rust-app";
+  pname = "arpeggio";
   buildInputs = [ ];
   nativeBuildInputs = with pkgs; [
     autoPatchelfHook
