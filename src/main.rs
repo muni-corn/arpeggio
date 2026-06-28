@@ -123,6 +123,13 @@ fn main() {
     // accent: brown (base0F)
     pal.set(Base16Slot::Base0F, harmonized_brown);
 
+    // --- terminal preview (before format output so it shows even when piped) ---
+    if !opts.no_preview
+        && let Err(e) = output::preview::write_preview(&mut io::stderr(), &pal)
+    {
+        eprintln!("warning: couldn't write color preview: {e}");
+    }
+
     // --- stage 8: output ---
     let mut writer: Box<dyn Write> = match &opts.output {
         Some(path) => {

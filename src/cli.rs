@@ -95,6 +95,14 @@ pub struct Opts {
     /// produce slightly different results for ambiguous images.
     #[arg(long, default_value_t = 42)]
     pub seed: u64,
+
+    /// Suppress the terminal color preview printed to stderr.
+    ///
+    /// By default, arpeggio prints a two-row ANSI true-color swatch grid to
+    /// stderr after generating the palette. Pass this flag to disable it,
+    /// for example when running in a script or non-color terminal.
+    #[arg(long)]
+    pub no_preview: bool,
 }
 
 impl Opts {
