@@ -70,7 +70,7 @@ fn main() {
         0.08
     } else {
         let mut sorted = found_chromas.clone();
-        sorted.sort_unstable_by(|a, b| a.partial_cmp(b).unwrap());
+        sorted.sort_unstable_by(|a, b| a.total_cmp(b));
         sorted[sorted.len() / 2]
     };
 
