@@ -8,19 +8,13 @@ edition = "2024"
 clap = { version = "4", features = ["derive"] }
 hungarian = "1.1"
 image = { version = "0.25", default-features = false, features = [
-  "png",
   "jpeg",
+  "png",
   "webp",
 ] }
 kmeans_colors = { version = "0.7", default-features = false, features = [
   "palette_color",
 ] }
-log = "0.4"
 palette = { version = "0.7", features = ["std"] }
 # pin to 0.9 to match kmeans_colors dependency
 rand = { version = "0.9", default-features = false, features = ["std_rng"] }
-rayon = "1.10"
-serde = { version = "1.0", features = ["derive"] }
-serde_yaml = "0.9"
-simplelog = "0.12"
-toml = "0.8"
