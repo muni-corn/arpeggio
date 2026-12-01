@@ -44,7 +44,8 @@ fn compute_accent_stats(assignments: &[AccentAssignment]) -> AccentStats {
         .collect();
 
     if found.is_empty() {
-        // pure fallback if literally no colorful clusters exist (e.g. grayscale)
+        // pure fallback if literally no colorful clusters exist (e.g.
+        // grayscale)
         return AccentStats {
             median_l: 0.60,
             median_chroma: 0.08,

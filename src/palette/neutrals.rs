@@ -74,7 +74,8 @@ fn derive_background(clusters: &[Cluster], polarity: Polarity) -> Oklch {
 
     let mut oklch: Oklch = best.centroid.into_color();
 
-    // pull L toward the target — blend 70% toward target so we keep image flavor
+    // pull L toward the target — blend 70% toward target so we keep image
+    // flavor
     oklch.l = oklch.l * 0.3 + target_l * 0.7;
 
     // cap chroma to keep it clearly neutral

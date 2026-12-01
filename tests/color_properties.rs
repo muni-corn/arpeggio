@@ -87,7 +87,8 @@ fn apca_same_color_is_zero() {
 
 #[test]
 fn apca_dark_mode_text_has_high_contrast() {
-    // in dark mode: light text on dark bg → high |Lc|, sign depends on convention
+    // in dark mode: light text on dark bg → high |Lc|, sign depends on
+    // convention
     let light_text = Oklch::new(0.85, 0.01, 0.0);
     let dark_bg = Oklch::new(0.18, 0.01, 0.0);
     let lc = apca_lc_oklch(light_text, dark_bg);

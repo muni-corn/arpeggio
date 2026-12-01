@@ -66,7 +66,8 @@ pub fn interpolate_ramp(
             let lab = lerp_oklab(bg_lab, fg_lab, t);
             let mut oklch: Oklch = lab.into_color();
 
-            // base03 contrast guard: ensure comments are at least minimally legible
+            // base03 contrast guard: ensure comments are at least minimally
+            // legible
             if slot == Base16Slot::Base03 {
                 let mut iter = 0_u32;
                 while apca_lc_oklch(oklch, background).abs() < MIN_COMMENT_LC && iter < 40 {
