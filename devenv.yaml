@@ -45,9 +45,3 @@ inputs:
 # include musicaloft-shell's opinionated configurations and tools
 imports:
   - musicaloft-shell
-
-# secrets management
-secretspec:
-  enable: true
-  provider: pass
-  profile: development
