@@ -8,5 +8,5 @@
     channel = "nightly";
   };
 
-  outputs.default = config.languages.rust.import ./. { };
+  outputs.default = config.languages.rust.crane.import ./. { };
 }

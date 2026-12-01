@@ -6,12 +6,9 @@ inputs:
       nixpkgs:
         follows: nixpkgs
 
-  # devenv's build system of choice for Rust
-  crate2nix:
-    url: github:nix-community/crate2nix
-    inputs:
-      nixpkgs:
-        follows: nixpkgs
+  # my build system of choice for Rust
+  crane:
+    url: github:ipetkov/crane
 
   # nix-configured git hooks
   git-hooks:
