@@ -1,7 +1,6 @@
 [package]
 name = "arpeggio"
 version = "0.0.1"
-authors = ["municorn <municorn@musicaloft.com>"]
 edition = "2024"
 
 [dependencies]
